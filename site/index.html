@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Track Speed Simulator</title>
+<link rel="stylesheet" href="./style.css">
+<main>
+  <form>
+    <label>Circuit <select name="track"><option value="monza">Monza</option><option value="silverstone">Silverstone</option><option value="suzuka">Suzuka</option></select></label>
+    <label>Lateral grip (g) <input name="gripG" type="number" min=".3" max="2.5" step=".05" value="1.15" required></label>
+    <label>Acceleration (m/s²) <input name="acceleration" type="number" min=".5" max="12" step=".1" value="3.8" required></label>
+    <label>Braking (m/s²) <input name="braking" type="number" min="1" max="22" step=".5" value="9" required></label>
+    <label>Speed limit (km/h) <input name="topKph" type="number" min="60" max="400" step="1" value="260" required></label>
+    <button>Run lap</button>
+  </form>
+  <p id="status" role="status">Loading circuit traces…</p>
+  <div class="results" hidden>
+    <dl aria-label="Simulated lap summary"></dl>
+    <div class="charts">
+      <figure><figcaption>Speed around the circuit</figcaption><svg id="map" role="img" aria-label="Circuit centerline colored by simulated speed" viewBox="0 0 320 234"></svg><div class="legend"><span id="low"></span><span id="high"></span></div></figure>
+      <figure><figcaption>Speed vs. lap distance</figcaption><svg id="profile" role="img" aria-label="Simulated speed in kilometers per hour along lap distance" viewBox="0 0 400 234"></svg><div class="axis">Distance around the lap (km)</div></figure>
+    </div>
+    <details><summary>Model assumptions and track data</summary><p>Flying lap on an approximate centerline. The model applies constant lateral grip, drive acceleration and braking. No elevation, weather, combined tire loads, power curve, or optimized racing line is modeled. Times are scenario estimates.</p><p>Track traces from <a href="https://github.com/bacinger/f1-circuits" target="_blank" rel="noopener">Tomislav Bacinger’s circuit dataset</a> under the <a href="./data/LICENSE.md">MIT license</a>.</p></details>
+  </div>
+</main>
+<script type="module" src="./app.mjs"></script>
+</html>
