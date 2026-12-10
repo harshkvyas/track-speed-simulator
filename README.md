@@ -2,6 +2,8 @@
 
 Compare estimated flying laps at Monza, Silverstone, and Suzuka with the same adjustable vehicle assumptions. The browser displays an estimated time, peak and average speed, a speed-colored circuit map, and a speed profile along the lap.
 
+[Try the live demo](https://harshkapilvyas-portfolio.vercel.app/engineering/track-speed-simulator/index.html)
+
 ## Run locally
 
 ```sh
